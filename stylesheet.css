@@ -553,11 +553,26 @@ h2 {
   border-bottom: 1px solid var(--pub-img-border);
 }
 
+.pub-card img.pub-figure {
+  object-fit: contain;
+  background: #fff;
+}
+
 .pub-content {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
   padding: 0.8rem;
+}
+
+.pub-content:only-child {
+  grid-row: 1 / -1;
+}
+
+.pub-summary {
+  margin: 0;
+  color: var(--lead);
+  font-size: 0.92rem;
 }
 
 h3 {
@@ -618,8 +633,25 @@ h3 {
   border-radius: var(--radius-md);
   background: var(--exp-bg);
   padding: 0.8rem;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.65rem;
+}
+
+.exp-card > a {
+  margin-top: auto;
+}
+
+.section-block,
+.pub-card[id],
+#midcentury {
+  scroll-margin-top: 5rem;
+}
+
+@media (min-width: 640px) {
+  #midcentury {
+    grid-column: span 2;
+  }
 }
 
 .exp-head {
@@ -715,6 +747,12 @@ h3 {
 
   .theme-toggle {
     margin-top: 0.35rem;
+  }
+
+  .section-block,
+  .pub-card[id],
+  #midcentury {
+    scroll-margin-top: 13rem;
   }
 
   .link-grid,
