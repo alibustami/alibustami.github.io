@@ -26,7 +26,7 @@
   <style>
     .skill-chip{display:inline-block; margin:.2rem .35rem .2rem 0; padding:.16rem .56rem; border:1px solid rgba(127,146,255,.35); border-radius:999px; font-size:.82rem; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;}
     .skill-chip:hover{transform:translateY(-2px) scale(1.03); box-shadow:0 6px 16px rgba(100,120,255,.22); border-color:rgba(140,160,255,.7)}
-    .control-panel{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:0 0 1rem 0}
+    .control-panel{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
     .control-btn{border:1px solid rgba(127,146,255,.45);background:transparent;color:inherit;padding:.45rem .7rem;border-radius:10px;cursor:pointer;font:inherit}
     .control-btn.active{background:rgba(120,140,255,.15);border-color:rgba(120,140,255,.8)}
     body.recruiter-mode #news{display:none}
@@ -44,6 +44,7 @@
       <a class="brand" href="#top" aria-label="Back to top">ALI::PORTFOLIO</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#news">News</a>
+        <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -110,12 +111,11 @@
         </ul>
       </div>
 
-      <aside class="hero-panel">
-        <figure class="profile-frame">
-          <!-- <img src="images/ali-circle.png" alt="Portrait of Ali Al-Bustami"> -->
-          <img src="images/ali_nyc.jpg" alt="Portrait of Ali Al-Bustami">
-        </figure>
+      <figure class="profile-frame">
+        <img src="images/ali-portrait.webp" width="720" height="720" alt="Portrait of Ali Al-Bustami">
+      </figure>
 
+      <aside class="hero-panel">
         <div class="sys-grid">
           <article class="sys-card">
             <p class="sys-key">Core Track</p>
@@ -137,12 +137,12 @@
       </aside>
     </section>
 
-    <section class="module reveal" aria-label="Portfolio controls" style="padding-top:.4rem;">
+    <section class="module section-block reveal" aria-label="Portfolio controls" style="padding-block:.8rem;">
       <div class="control-panel">
         <button id="recruiter-toggle" class="control-btn" type="button" aria-pressed="false">Recruiter Mode: Off</button>
         <button id="filter-all" class="control-btn active" type="button" data-filter="all">All Modules</button>
-        <span style="opacity:.75; font-size:.92rem;">Filter project/publication cards by skill:</span>
-        <div id="skill-filters" class="control-panel" style="margin:0;"></div>
+        <span style="opacity:.75; font-size:.92rem;">Filter projects and publications by skill</span>
+        <div id="skill-filters" class="control-panel"></div>
       </div>
     </section>
 
@@ -153,8 +153,10 @@
       </header>
 
       <ul class="news-list">
+        <li><span class="news-date">12/2026</span> Co-authored <a href="https://www.midcentury.xyz/blog/robodeploy-0" target="_blank" rel="noopener noreferrer">RoboDeploy-0</a>, Midcentury’s benchmark of 20 models on five industrial and data center tasks.</li>
         <li><span class="news-date">11/2026</span> Released a preprint on <a href="https://arxiv.org/abs/2611.16061" target="_blank" rel="noopener noreferrer">geometrically grounded pothole risk assessment</a>.</li>
         <li><span class="news-date">10/2026</span> Co-authored Midcentury’s report on <a href="https://www.midcentury.xyz/blog/post-training-pi05" target="_blank" rel="noopener noreferrer">post-training π0.5 on egocentric data</a>.</li>
+        <li><span class="news-date">10/2026</span> Published our work on <a href="https://www.midcentury.xyz/blog/optimizing-argus" target="_blank" rel="noopener noreferrer">optimizing Argus</a> to label actions in videos of people and robots.</li>
         <li><span class="news-date">06/2026</span> Joined <a href="#midcentury">Midcentury</a> as a Member of Technical Staff in robotics.</li>
         <li><span class="news-date">05/2026</span> Released <a href="https://huggingface.co/datasets/alibustami/miniVLA-Nav" target="_blank" rel="noopener noreferrer">MiniVLA-Nav v1</a>, a simulation dataset for language-conditioned robot navigation.</li>
         <li><span class="news-date">03/2026</span> Published <a href="https://doi.org/10.30919/es2140" target="_blank" rel="noopener noreferrer">Hand Gesture Recognition for Seamless Human-Drone Communication</a> in <em>Engineered Science</em>.</li>
@@ -168,9 +170,58 @@
       </ul>
     </section>
 
-    <section id="publications" class="module section-block reveal">
+    <section id="projects" class="module section-block reveal">
       <header class="section-head">
         <p class="section-index">[02]</p>
+        <h2>Midcentury Projects</h2>
+      </header>
+
+      <div class="pub-grid">
+        <article id="robodeploy-0" class="pub-card" data-tags="Robotics,ML">
+          <img src="images/robodeploy-0.webp" alt="" loading="lazy">
+          <div class="pub-content">
+            <h3>RoboDeploy-0</h3>
+            <p class="pub-meta">Ali Al-Bustami, Archie Sengupta, Qizhi Chen <time datetime="2026-12-14">December 14, 2026</time></p>
+            <p class="pub-summary">We compared 20 models in simulation and on real robots across five tasks, from sorting bolts by length to plugging an Ethernet cable into a server.</p>
+            <div class="card-links">
+              <a href="https://www.midcentury.xyz/blog/robodeploy-0" target="_blank" rel="noopener noreferrer">Report</a>
+              <a href="https://www.midcentury.xyz/blog/robodeploy-0#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="post-training-pi05" class="pub-card" data-tags="Robotics,ML">
+          <img src="images/post-training-pi05.webp" alt="" loading="lazy">
+          <div class="pub-content">
+            <h3>Post-Training π0.5 on Egocentric Data</h3>
+            <p class="pub-meta">Ali Al-Bustami, Jash Shah, Archie Sengupta <time datetime="2026-10-29">October 29, 2026</time></p>
+            <p class="pub-summary">We post-trained separate π0.5 policies on first-person demonstrations from Midcentury and EgoDex, then tested them on LIBERO-10 from four camera positions.</p>
+            <div class="card-links">
+              <a href="https://www.midcentury.xyz/blog/post-training-pi05" target="_blank" rel="noopener noreferrer">Report</a>
+              <a href="https://www.midcentury.xyz/blog/post-training-pi05#midcentury-and-egodex-on-libero-10" target="_blank" rel="noopener noreferrer">Results</a>
+            </div>
+          </div>
+        </article>
+
+        <article id="optimizing-argus" class="pub-card" data-tags="Perception,ML">
+          <img src="images/optimizing-argus.webp" alt="" loading="lazy">
+          <div class="pub-content">
+            <h3>Optimizing Argus for Action Labelling</h3>
+            <p class="pub-meta">Ali Al-Bustami, Archie Sengupta <time datetime="2026-10-05">October 5, 2026</time></p>
+            <p class="pub-summary">We split video annotation into three steps. Argus detects each action, refines its timing, then labels it. Semantic F1 rose from 29.8% to 50.2% on WGO-Bench.</p>
+            <div class="card-links">
+              <a href="https://www.midcentury.xyz/blog/optimizing-argus" target="_blank" rel="noopener noreferrer">Report</a>
+              <a href="https://www.midcentury.xyz/blog/optimizing-argus#watch-the-predictions" target="_blank" rel="noopener noreferrer">Predictions</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="no-projects" hidden>No projects match this filter. <button class="control-btn" type="button" data-filter="all">Show all</button></p>
+    </section>
+
+    <section id="publications" class="module section-block reveal">
+      <header class="section-head">
+        <p class="section-index">[03]</p>
         <h2>Publication Modules</h2>
       </header>
 
@@ -318,7 +369,7 @@
 
     <section id="experience" class="module section-block reveal">
       <header class="section-head">
-        <p class="section-index">[03]</p>
+        <p class="section-index">[04]</p>
         <h2>Professional Experience Stack</h2>
       </header>
 
@@ -392,7 +443,7 @@
 
     <section id="skills" class="module section-block reveal">
       <header class="section-head">
-        <p class="section-index">[04]</p>
+        <p class="section-index">[05]</p>
         <h2>Skills Operating System</h2>
       </header>
 
@@ -413,7 +464,7 @@
 
     <section id="certifications" class="module section-block reveal">
       <header class="section-head">
-        <p class="section-index">[05]</p>
+        <p class="section-index">[06]</p>
         <h2>Licenses and Certifications</h2>
       </header>
 
@@ -648,6 +699,9 @@
           const tags = (card.dataset.tags || '').split(',');
           card.style.display = filter === 'all' || tags.includes(filter) ? '' : 'none';
         });
+        document.getElementById('no-projects').hidden = cards.some(card =>
+          card.closest('#projects') && card.style.display !== 'none'
+        );
       };
 
       document.addEventListener('click', (e) => {

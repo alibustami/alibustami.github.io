@@ -320,6 +320,8 @@ main.shell {
 .hero {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;
+  grid-template-areas: "intro portrait" "intro details";
+  align-items: center;
   gap: 1.2rem;
   padding: clamp(1rem, 2.1vw, 1.6rem);
 }
@@ -430,15 +432,22 @@ h1 {
   color: var(--accent);
 }
 
+.hero-main {
+  grid-area: intro;
+}
+
 .hero-panel {
-  display: grid;
-  gap: 0.85rem;
+  grid-area: details;
 }
 
 .profile-frame {
+  grid-area: portrait;
+  justify-self: center;
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
   margin: 0;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 50%;
   overflow: hidden;
   background: var(--profile-bg);
 }
@@ -556,6 +565,19 @@ h2 {
 .pub-card img.pub-figure {
   object-fit: contain;
   background: #fff;
+}
+
+#projects .pub-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+#projects img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+#projects time {
+  display: block;
 }
 
 .pub-content {
@@ -717,17 +739,32 @@ h3 {
   transform: translateY(0);
 }
 
+@media (max-width: 1000px) {
+  .nav-wrap {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .nav-links {
+    order: 1;
+    width: 100%;
+  }
+
+  .section-block,
+  .pub-card[id],
+  #midcentury {
+    scroll-margin-top: 7rem;
+  }
+}
+
 @media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
-  }
-
-  .hero-panel {
-    grid-template-columns: 1fr;
+    grid-template-areas: "portrait" "intro" "details";
   }
 
   .profile-frame {
-    max-width: 360px;
+    width: min(100%, 11rem);
   }
 }
 
@@ -736,23 +773,10 @@ h3 {
     width: min(var(--maxw), calc(100% - 1.15rem));
   }
 
-  .nav-wrap {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .nav-links {
-    width: 100%;
-  }
-
-  .theme-toggle {
-    margin-top: 0.35rem;
-  }
-
   .section-block,
   .pub-card[id],
   #midcentury {
-    scroll-margin-top: 13rem;
+    scroll-margin-top: 10rem;
   }
 
   .link-grid,
@@ -766,6 +790,16 @@ h3 {
 
   h1 {
     font-size: clamp(1.7rem, 11vw, 2.3rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-links {
+    gap: 0.4rem;
+  }
+
+  .nav-links a {
+    padding-inline: 0.45rem;
   }
 }
 
