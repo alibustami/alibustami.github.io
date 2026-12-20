@@ -432,6 +432,17 @@ h1 {
   color: var(--accent);
 }
 
+@media (min-width: 741px) {
+  .hero-main .link-grid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hero-main .link-grid li {
+    flex: 1 1 30%;
+  }
+}
+
 .hero-main {
   grid-area: intro;
 }
