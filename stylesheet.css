@@ -579,7 +579,30 @@ h2 {
 }
 
 #projects .pub-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  #projects .pub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  #projects .pub-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #projects h3 {
+    min-height: 2lh;
+  }
+
+  #projects .pub-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 3lh;
+  }
 }
 
 #projects img {
