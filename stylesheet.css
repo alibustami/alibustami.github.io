@@ -32,7 +32,6 @@
   --btn-solid-bg: linear-gradient(90deg, #0f9f96, #37c8bd);
   --btn-solid-text: #f6fcfd;
   --btn-solid-shadow: 0 8px 18px rgba(15, 159, 150, 0.28);
-  --btn-ghost-bg: rgba(255, 255, 255, 0.6);
   --link-card-border: rgba(30, 119, 165, 0.28);
   --link-card-bg: rgba(255, 255, 255, 0.76);
   --link-card-text: #244f67;
@@ -81,7 +80,6 @@
   --btn-solid-bg: linear-gradient(90deg, var(--accent), #82ffdb);
   --btn-solid-text: #032a20;
   --btn-solid-shadow: 0 8px 18px rgba(99, 246, 194, 0.3);
-  --btn-ghost-bg: rgba(0, 0, 0, 0.15);
   --link-card-border: rgba(89, 207, 255, 0.25);
   --link-card-bg: rgba(8, 16, 23, 0.6);
   --link-card-text: #b9d7e8;
@@ -378,17 +376,6 @@ h1 {
   background: var(--btn-solid-bg);
   color: var(--btn-solid-text);
   box-shadow: var(--btn-solid-shadow);
-}
-
-.btn.ghost {
-  border-color: var(--line-strong);
-  color: var(--text);
-  background: var(--btn-ghost-bg);
-}
-
-.btn.ghost:hover,
-.btn.ghost:focus-visible {
-  border-color: var(--accent-2);
 }
 
 .btn i {
