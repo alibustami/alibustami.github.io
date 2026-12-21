@@ -682,6 +682,76 @@ h3 {
   color: var(--muted);
 }
 
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 0.85rem;
+}
+
+.skills-grid article {
+  background: var(--pub-bg);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.skills-grid h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 1.08rem;
+}
+
+.skills-grid i {
+  flex: 0 0 1.5rem;
+  color: var(--accent);
+  text-align: center;
+}
+
+.skills-grid p {
+  margin: 0.5rem 0 0;
+  color: var(--lead);
+  font-size: 0.96rem;
+  text-wrap: pretty;
+}
+
+.skills-grid a {
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.skills-tools {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 1.1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--section-border);
+}
+
+.skills-tools dt {
+  font: 700 0.85rem/1.8 'Space Mono', monospace;
+  color: var(--muted);
+}
+
+.skills-tools dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .skills-tools {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .skills-tools dt:not(:first-child) {
+    margin-top: 0.7rem;
+  }
+}
+
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
